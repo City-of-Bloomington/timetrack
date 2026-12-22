@@ -113,15 +113,16 @@ output
 	CallableStatement ps = null;
 	ResultSet rs = null;
 	String msg="", date="";
-	String today = Helper.getToday();
-	String cur_date = Helper.getYymmddDate2(today);
+	// String cur_date = Helper.getYymmddDate2(today);
 	empCodes = new Hashtable<>();
+	String today = Helper.getTodayYmd(); // yyyy-mm-dd format
 	//
 	//
 	// String qq = "{CALL HR.HRReport_EmployeePayRateReport(null,'0',null,?,null,'3,1,2',2,0,1,0,1,3,0)}";
 	// String qq = "CALL HR.HRReport_EmployeeScheduleExport(@AsOfDate='2026-06-22 00:00:00',@SelectBy=2,@EmployeeId=default,@DepartmentIds='36',@BenefitGroupIds=default,@EmployeeStatusIds='258')";
 	//String qq = "CALL HR.HRReport_EmployeeScheduleExport('2026-06-23 00:00:00',2,'default','36','default','258')";
-	String qq = "{CALL HR.HRReport_EmployeeScheduleExport('2026-06-23',2,null,'36',null,'258')}";	
+	// String qq = "{CALL HR.HRReport_EmployeeScheduleExport('2026-06-23',2,null,'36',null,'258')}";
+	String qq = "{CALL HR.HRReport_EmployeeScheduleExport('"+today+"',2,null,'36',null,'258')}";		
 	logger.debug(qq);
 	try{
 	    con = SingleConnect.getNwConnection();

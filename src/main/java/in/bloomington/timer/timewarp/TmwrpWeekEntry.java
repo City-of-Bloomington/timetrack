@@ -670,22 +670,21 @@ public class TmwrpWeekEntry{
 	// for full time working less than 40 hrs
 	//
 	if(salaryGroup != null){
-	    if(salaryGroup.isTemporary() || salaryGroup.isSeasonal()){
+	    if(salaryGroup.isTemporary() ||
+	       salaryGroup.isPartTime() ||
+	       salaryGroup.isSeasonal()){
 		// extra_hrs = netHours < 40 ? 0: netHours - 40;
+		return;
 	    }
 	    else if(salaryGroup.isExcessCulculationDaily()){
 		// union, police,
 		// compute daily see below
+		return;
 	    }
 	    else if(salaryGroup.isFireSworn()){
 		// ignore
+		return;
 	    }
-	    /**
-	       // we include them now
-	    else if(salaryGroup.isFireSworn5x8()){
-		// ignore
-	    }
-	    */
 	    else{
 		if(netHours > st_weekly_hrs)
 		    extra_hrs = netHours - st_weekly_hrs;
